@@ -1,0 +1,1182 @@
+The following prompt is designed for v0, Google AI Studio or Claude Code. It instructs the development tool to work with your existing files, preserve the interface, and implement the missing systems.
+
+One additional detail: your index.html references app.js, but that file was not among the four uploaded files. The development tool must inspect the project workspace and create or repair the missing application entry point without breaking the existing frontend.
+:::writing{variant="document" id="73182"}
+# NENOWA — FULL BACKEND, DATABASE, WHATSAPP-STYLE MESSAGING AND ADMIN SYSTEM IMPLEMENTATION
+
+## MASTER INSTRUCTION
+
+You are working on an existing project called NENOWA — More Than Social.
+
+Your task is to transform the existing frontend into a fully functional, database-connected, production-ready web application.
+
+IMPORTANT: This is an existing project. Do not start from scratch, replace the interface, or redesign the entire website unnecessarily.
+
+Use the uploaded project files as your starting point:
+
+- index.html
+- style.css
+- data.js
+- admin.js
+
+Inspect all existing files and the complete project directory before making changes.
+
+The current data.js contains temporary in-memory demo data. Replace this with a real persistent backend.
+
+The index.html references app.js. If that file is missing, create it and connect the application properly.
+
+Preserve the NENOWA brand, dark interface, purple/magenta gradient theme, navigation, responsive layout and existing visual identity.
+
+Your objective is to make every existing section functional and implement all missing backend systems.
+
+# PART 1 — TECHNOLOGY AND SYSTEM ARCHITECTURE
+
+Use a unified application architecture.
+
+Preferred technology:
+
+Frontend:
+- React.
+- TypeScript.
+- Next.js or the framework already established by the project.
+- Tailwind CSS where appropriate.
+- Reusable UI components.
+- Responsive design.
+
+Backend:
+- Supabase.
+- PostgreSQL.
+- Supabase Authentication.
+- Supabase Storage.
+- Supabase Realtime.
+- Server-side API routes or Edge Functions.
+
+Use the existing project's framework if changing it would unnecessarily break the current application.
+
+All modules must connect to one central backend.
+
+Architecture:
+
+NENOWA CORE
+    |
+    |-- Authentication Engine
+    |-- User Account Engine
+    |-- Social Networking Engine
+    |-- Content Engine
+    |-- Media Engine
+    |-- Messaging Engine
+    |-- Notification Engine
+    |-- Recommendation Engine
+    |-- Creator Engine
+    |-- Opportunities Engine
+    |-- Commerce Engine
+    |-- Wallet Engine
+    |-- Admin Control Engine
+    |
+    |-- PostgreSQL Database
+    |-- Secure Storage
+    |-- Realtime Services
+    |-- External Integrations
+
+Do not create separate authentication systems or unrelated databases for individual modules.
+
+# PART 2 — AUTHENTICATION AND USER MANAGEMENT
+
+Implement complete authentication.
+
+Features:
+
+- User registration.
+- Login.
+- Logout.
+- Email verification.
+- Password reset.
+- Phone number authentication where configured.
+- Google login where configured.
+- Session persistence.
+- Secure session expiration.
+- Account recovery.
+- Account deletion.
+- Account deactivation.
+- User profile creation.
+
+Create account roles:
+
+1. Normal user.
+2. Creator.
+3. Artist.
+4. Business account.
+5. Employer.
+6. Community administrator.
+7. Moderator.
+8. Platform administrator.
+9. Super administrator.
+
+Create unique user IDs and usernames.
+
+Every user must have a profile containing:
+
+- Profile photo.
+- Cover photo.
+- Full name.
+- Username.
+- Bio.
+- Location.
+- Website.
+- Interests.
+- Skills.
+- Verification.
+- Followers.
+- Following.
+- Account type.
+- Account privacy.
+
+Implement follow/unfollow, blocking, muting and account reporting.
+
+Implement backend authorization for every protected action.
+
+# PART 3 — COMPLETE SOCIAL NETWORK BACKEND
+
+Connect the existing and planned social modules to real database records.
+
+Implement:
+
+### Posts
+- Text posts.
+- Photo posts.
+- Multiple photo posts.
+- Video posts.
+- Music posts.
+- Link posts.
+- Polls.
+- Reposts.
+- Post editing.
+- Post deletion.
+- Post visibility.
+- Post scheduling.
+- Post saving.
+
+### Interactions
+- Likes.
+- Love reactions.
+- Funny reactions.
+- Wow reactions.
+- Sad reactions.
+- Celebrate reactions.
+- Comments.
+- Replies.
+- Comment reactions.
+- Mentions.
+- Hashtags.
+- Sharing.
+
+### Stories
+- Photo stories.
+- Video stories.
+- Text stories.
+- Story viewers.
+- Story replies.
+- Story reactions.
+- Story privacy.
+- Story expiration after 24 hours.
+- Saved highlights.
+
+### Feed
+- For You.
+- Following.
+- Friends.
+- Trending.
+- Videos.
+- Music.
+- Communities.
+- Opportunities.
+
+Implement pagination and real database queries.
+
+Every interaction must persist after refreshing the page or logging in on another device.
+
+# PART 4 — COMPLETE WHATSAPP-INSPIRED MESSAGING SYSTEM
+
+This is one of the most important modules.
+
+Create a fully functional messaging page inspired by WhatsApp Web and Instagram Direct, but using original NENOWA branding.
+
+Route:
+
+/messages
+
+Additional routes:
+
+/messages/:conversationId
+/messages/settings
+/messages/archived
+
+## A. MESSAGING INTERFACE
+
+Create a professional messaging interface.
+
+Desktop layout:
+
+LEFT PANEL:
+- NENOWA messaging logo.
+- Search conversations.
+- New message button.
+- New group button.
+- Archived conversations.
+- Unread conversations.
+- Recent chats.
+- Online indicators.
+- Profile pictures.
+- Last message preview.
+- Last message time.
+- Unread count.
+
+RIGHT PANEL:
+- Conversation header.
+- Recipient avatar.
+- Recipient name.
+- Online/offline status.
+- Last seen where permitted.
+- Voice call button.
+- Video call button.
+- Search in conversation.
+- Conversation information.
+- Message history.
+- Message composer.
+- Emoji button.
+- Sticker button.
+- Attachment button.
+- Voice recording button.
+- Send button.
+
+Mobile:
+- Show conversation list first.
+- Open the selected conversation as a full-screen chat.
+- Provide a back button.
+- Keep the composer accessible.
+- Support mobile recording and touch gestures.
+
+## B. TEXT MESSAGING
+
+Implement real-time text messaging.
+
+Features:
+
+- Send text.
+- Receive text instantly.
+- Message timestamps.
+- Message status.
+- Delivered indicator.
+- Read indicator.
+- Unread counters.
+- Reply to messages.
+- Edit messages.
+- Delete messages.
+- Forward messages.
+- Copy messages.
+- Pin messages.
+- Star messages.
+- Search messages.
+- Message reactions.
+- Emoji support.
+- Typing indicators.
+- Online presence.
+
+Message status:
+
+- Sending.
+- Sent.
+- Delivered.
+- Read.
+- Failed.
+
+Implement reliable message delivery and retry mechanisms.
+
+## C. VOICE MESSAGES
+
+Implement actual voice message recording.
+
+Use browser MediaRecorder API where supported.
+
+Features:
+
+1. Press and hold or click the microphone button.
+2. Request microphone permission.
+3. Start recording.
+4. Display recording duration.
+5. Allow recording cancellation.
+6. Allow playback before sending.
+7. Send voice message.
+8. Upload audio to secure storage.
+9. Store message metadata in PostgreSQL.
+10. Deliver the voice message in real time.
+
+Voice message player:
+
+- Play/pause.
+- Waveform visualization.
+- Duration.
+- Playback progress.
+- Playback speed.
+- Sender avatar.
+- Timestamp.
+- Delivery status.
+
+Support common browser-compatible audio formats.
+
+Do not store large audio files directly in database records.
+
+## D. VIEW-ONCE VOICE MESSAGES
+
+Implement a WhatsApp-inspired view-once voice feature.
+
+When composing a voice message, allow the sender to select:
+
+NORMAL VOICE MESSAGE
+or
+VIEW ONCE VOICE MESSAGE.
+
+View-once behavior:
+
+- Display a special one-time audio icon.
+- Show the message as unopened to the recipient.
+- Allow one authorized opening.
+- Start playback only after the recipient explicitly opens it.
+- Mark it as opened server-side.
+- Prevent a second playback through the application.
+- Expire the message according to the configured policy.
+- Remove access to the protected audio object after expiry.
+
+Use server-side atomic operations to prevent simultaneous repeated opening.
+
+Never trust a frontend-only opened flag.
+
+Important security requirement:
+
+Do not falsely claim that screenshots, external audio recording or device-level capture can be completely prevented. Clearly explain that view-once limits access through the application but cannot guarantee prevention of external capture.
+
+## E. VIEW-ONCE TEXT MESSAGES
+
+Add view-once functionality for text messages.
+
+Message composer must have a view-once toggle.
+
+When enabled:
+
+- Store the message securely.
+- Display a special one-time message indicator.
+- Recipient sees an unopened message card.
+- Recipient explicitly taps Open.
+- Server authorizes the first opening.
+- Message becomes unavailable for another opening.
+- Mark it as opened.
+- Apply the configured expiration policy.
+- Prevent normal conversation history from displaying the protected text after it has been consumed.
+
+Do not expose the protected text through ordinary API responses before authorization.
+
+Use server-side authorization and atomic database operations.
+
+Do not claim protection against external copying, screenshots or device capture.
+
+## F. EMOJI SYSTEM
+
+Create a complete emoji picker.
+
+Categories:
+
+- Smileys.
+- People.
+- Animals.
+- Food.
+- Travel.
+- Activities.
+- Objects.
+- Symbols.
+- Flags.
+
+Features:
+
+- Emoji search.
+- Recently used emojis.
+- Frequently used emojis.
+- Emoji reactions.
+- Unicode compatibility.
+
+## G. STICKER SYSTEM
+
+Build a sticker messaging engine.
+
+Features:
+
+- Sticker picker.
+- Sticker categories.
+- Animated stickers where supported.
+- Recently used stickers.
+- Favorite stickers.
+- Sticker packs.
+- Custom sticker uploads.
+- Send stickers.
+- Receive stickers.
+- Admin-managed sticker collections.
+
+Allow administrators to publish official NENOWA sticker packs.
+
+Use optimized image and animation formats.
+
+## H. ATTACHMENTS
+
+Allow users to send:
+
+- Images.
+- Videos.
+- Audio.
+- Voice notes.
+- PDF documents.
+- Other permitted files.
+
+Features:
+
+- Upload progress.
+- Download.
+- Preview.
+- File validation.
+- File size limits.
+- Secure storage.
+- Attachment deletion.
+- File access authorization.
+
+Scan uploaded files where supported.
+
+## I. WHATSAPP-STYLE LINK REFERENCES AND PREVIEWS
+
+Implement a real-time message link reference system.
+
+Whenever a user sends a message containing a supported URL:
+
+1. Detect the URL.
+2. Validate the URL.
+3. Generate a link preview through a secure server-side service.
+4. Extract available metadata.
+5. Display a preview inside the message.
+
+Link preview information:
+
+- Website title.
+- Website description.
+- Website image.
+- Website domain.
+- Clickable URL.
+- Optional video or media preview where supported.
+
+Example:
+
+A user sends:
+
+"Check out this website: https://example.com"
+
+The chat should display:
+
+- The original message.
+- Website thumbnail.
+- Website title.
+- Website description.
+- Website domain.
+- Open website action.
+
+Support:
+
+- Ordinary websites.
+- Social media links.
+- Video links.
+- Music links.
+- NENOWA internal profile links.
+- NENOWA post links.
+- NENOWA video links.
+- NENOWA community links.
+- NENOWA opportunity links.
+
+### NENOWA INTERNAL REFERENCES
+
+Allow users to reference another NENOWA item directly inside messages.
+
+Examples:
+
+- Share a profile.
+- Share a post.
+- Share a video.
+- Share a music track.
+- Share an event.
+- Share a job.
+- Share a community.
+- Share a marketplace product.
+
+Generate internal share URLs using stable content IDs.
+
+When clicked, the recipient should open the actual NENOWA content page if authorized.
+
+Preserve link previews when forwarding supported links.
+
+### SECURITY FOR LINK PREVIEWS
+
+Implement protection against:
+
+- Server-side request forgery.
+- Private IP access.
+- Malicious redirects.
+- Unsafe protocols.
+- Excessive requests.
+- Oversized metadata.
+- Malicious preview images.
+
+Fetch previews on the server using a restricted URL-fetching service.
+
+Never fetch arbitrary URLs directly from the frontend.
+
+## J. MESSAGE REPLIES AND REFERENCES
+
+Implement quoted message references.
+
+Users can reply directly to a particular message.
+
+The reply should display:
+
+- Original sender.
+- Original message preview.
+- Original message type.
+- Reply text.
+
+Clicking the quoted reference should navigate to the original message when available and permitted.
+
+Support:
+
+- Text references.
+- Voice references.
+- Image references.
+- Video references.
+- Link references.
+- Sticker references.
+
+If the original message has been deleted or expired, display an appropriate unavailable-message indicator.
+
+## K. GROUP MESSAGING
+
+Implement:
+
+- Create group.
+- Group name.
+- Group picture.
+- Group description.
+- Add members.
+- Remove members.
+- Group administrators.
+- Group permissions.
+- Invite links.
+- Group announcements.
+- Group notifications.
+- Group media sharing.
+- Group message search.
+
+## L. MESSAGING PRIVACY
+
+Create privacy settings:
+
+- Who can message me.
+- Who can see my online status.
+- Who can see my last seen.
+- Who can see my read receipts.
+- Who can add me to groups.
+- Blocked users.
+- Archived chats.
+- Message notification settings.
+
+Implement secure conversation access.
+
+If end-to-end encryption is implemented, use a reviewed protocol and established cryptographic libraries rather than custom encryption.
+
+If it is not implemented, accurately disclose the encryption model. Never advertise end-to-end encryption without verifying the implementation.
+
+## M. REAL-TIME ENGINE
+
+Use Supabase Realtime or an equivalent service.
+
+Support:
+
+- Instant message delivery.
+- Online/offline presence.
+- Typing status.
+- Read receipts.
+- Conversation updates.
+- Unread counts.
+- Group activity.
+
+Handle reconnection and duplicate events.
+
+Persist messages before reporting successful delivery.
+
+# PART 5 — COMPLETE DATABASE SCHEMA
+
+Create proper PostgreSQL migrations.
+
+Core tables:
+
+USER SYSTEM:
+- users
+- profiles
+- user_settings
+- user_roles
+- role_permissions
+- permissions
+- user_sessions
+- user_devices
+- follows
+- blocks
+
+SOCIAL:
+- posts
+- post_media
+- comments
+- comment_reactions
+- post_reactions
+- stories
+- story_views
+- saved_items
+- hashtags
+
+MEDIA:
+- videos
+- video_views
+- music_tracks
+- playlists
+- playlist_items
+- live_streams
+
+MESSAGING:
+- conversations
+- conversation_members
+- messages
+- message_attachments
+- message_reactions
+- message_receipts
+- message_links
+- message_previews
+- message_bookmarks
+- message_pins
+- message_deletions
+- message_reports
+- message_open_events
+- sticker_packs
+- stickers
+- user_stickers
+- typing_presence
+
+COMMUNITIES:
+- communities
+- community_members
+- community_posts
+
+OPPORTUNITIES:
+- opportunities
+- applications
+- portfolios
+
+LEARNING:
+- courses
+- course_modules
+- lessons
+- enrollments
+- learning_progress
+
+EVENTS:
+- events
+- event_attendees
+
+MARKETPLACE:
+- products
+- sellers
+- orders
+- order_items
+- reviews
+
+FINANCE:
+- wallets
+- wallet_transactions
+- withdrawals
+- creator_earnings
+- subscriptions
+
+ADMIN:
+- admin_users
+- admin_audit_logs
+- reports
+- moderation_actions
+- verification_requests
+- platform_settings
+- system_logs
+- system_health_checks
+
+Add necessary foreign keys, indexes, unique constraints, timestamps and deletion policies.
+
+### VIEW-ONCE DATABASE REQUIREMENTS
+
+For view-once messages, implement:
+
+- view_once boolean.
+- opened_at timestamp.
+- expires_at timestamp.
+- recipient access authorization.
+- consumption status.
+- secure media object reference.
+
+Create a server-side function that atomically claims the first permitted opening.
+
+A message must never become viewable again through a simple frontend refresh.
+
+Implement scheduled cleanup of expired content and protected media objects.
+
+# PART 6 — COMPLETE ADMIN CONTROL CENTER
+
+Upgrade the existing admin.js into a real backend-connected administration application.
+
+Do not leave the current demo database in place.
+
+Create a dedicated administration interface.
+
+IMPORTANT:
+There must be only one admin sidebar. Do not display the public website sidebar beneath or alongside the admin sidebar.
+
+Admin routes:
+
+/admin
+/admin/users
+/admin/creators
+/admin/posts
+/admin/videos
+/admin/music
+/admin/live
+/admin/communities
+/admin/messages
+/admin/message-reports
+/admin/opportunities
+/admin/jobs
+/admin/learning
+/admin/events
+/admin/marketplace
+/admin/orders
+/admin/payments
+/admin/wallet
+/admin/withdrawals
+/admin/subscriptions
+/admin/monetization
+/admin/advertisements
+/admin/reports
+/admin/moderation
+/admin/verification
+/admin/notifications
+/admin/analytics
+/admin/ai
+/admin/storage
+/admin/settings
+/admin/security
+/admin/roles
+/admin/audit-logs
+/admin/system-health
+
+## ADMIN OVERVIEW
+
+Display real statistics:
+
+- Total registered users.
+- Active users.
+- New registrations.
+- Total creators.
+- Total posts.
+- Total videos.
+- Music uploads.
+- Messages sent.
+- Active conversations.
+- Active live streams.
+- Communities.
+- Total reports.
+- Pending reports.
+- Revenue.
+- Pending withdrawals.
+- Storage usage.
+- Platform health.
+
+All statistics must come from actual database queries.
+
+## USER CONTROL
+
+Allow authorized administrators to:
+
+- Search users.
+- View profiles.
+- Verify users.
+- Suspend users.
+- Restore accounts.
+- Ban accounts.
+- Change permitted roles.
+- Review account reports.
+- Manage appeals.
+
+Record every sensitive administrative action.
+
+## CONTENT CONTROL
+
+Manage:
+
+- Posts.
+- Videos.
+- Music.
+- Stories.
+- Comments.
+- Communities.
+- Events.
+- Opportunities.
+- Marketplace listings.
+
+## MESSAGING ADMINISTRATION
+
+Create a dedicated messaging administration page.
+
+Administrators can:
+
+- View messaging system health.
+- View message delivery statistics.
+- View active conversations count.
+- Monitor failed message delivery.
+- Manage sticker packs.
+- Review user-submitted message reports.
+- Investigate abuse reports.
+- Manage messaging rate limits.
+- Configure attachment restrictions.
+- Manage storage quotas.
+- Review suspicious messaging activity.
+
+Privacy restriction:
+
+Administrators must not have unrestricted access to private conversation contents.
+
+Only authorized moderation workflows may expose content when legally and technically permitted, and only with appropriate controls, authorization and audit logs.
+
+Never create a hidden admin backdoor into private chats.
+
+## PLATFORM CONTROL
+
+Allow authorized administrators to configure:
+
+- Homepage content.
+- Featured creators.
+- Categories.
+- Platform announcements.
+- Verification rules.
+- Content restrictions.
+- Monetization settings.
+- Payment configuration.
+- Storage limits.
+- Upload limits.
+- Messaging limits.
+- Notification settings.
+- Maintenance mode.
+- Feature availability.
+
+## ADMIN PERMISSIONS
+
+Create role-based access control.
+
+Roles:
+
+- Super Administrator.
+- Administrator.
+- Finance Administrator.
+- Content Moderator.
+- Messaging Safety Moderator.
+- Community Moderator.
+- Support Administrator.
+- Creator Manager.
+- Analyst.
+
+All permission checks must happen server-side.
+
+Only Super Administrators should have unrestricted platform configuration authority.
+
+# PART 7 — OTHER NENOWA MODULES
+
+Connect all major modules to the same backend.
+
+Implement:
+
+1. Home feed.
+2. User profiles.
+3. Following and followers.
+4. Stories.
+5. Posts.
+6. Video streaming.
+7. Short videos.
+8. Music.
+9. Playlists.
+10. Live streaming integration.
+11. Communities.
+12. Discover.
+13. Opportunities.
+14. Jobs and gigs.
+15. Learning.
+16. Events.
+17. Marketplace.
+18. Wallet.
+19. Creator Studio.
+20. Notifications.
+21. Search.
+22. Recommendations.
+
+Do not omit these systems simply because messaging is the main focus.
+
+# PART 8 — CREATOR STUDIO
+
+Create a connected Creator Studio.
+
+Route: /studio
+
+Features:
+
+- Creator overview.
+- Upload manager.
+- Posts manager.
+- Video manager.
+- Music manager.
+- Analytics.
+- Audience.
+- Engagement.
+- Monetization.
+- Earnings.
+- Comments.
+- Playlists.
+- Content scheduling.
+- Media library.
+- Creator settings.
+
+Use real database analytics.
+
+# PART 9 — NOTIFICATIONS
+
+Implement a centralized real-time notification system.
+
+Notify users about:
+
+- New messages.
+- New followers.
+- Likes.
+- Comments.
+- Replies.
+- Mentions.
+- Group invitations.
+- Community activity.
+- Live streams.
+- Opportunities.
+- Events.
+- Payments.
+- Account updates.
+
+Create unread counters and notification preferences.
+
+# PART 10 — SECURITY
+
+Implement:
+
+- Supabase Row Level Security.
+- Authentication checks.
+- Role-based authorization.
+- Input validation.
+- API rate limiting.
+- Secure uploads.
+- Signed storage URLs.
+- Secure server-side functions.
+- Audit logs.
+- Webhook verification.
+- Spam protection.
+- File validation.
+- Session protection.
+- Privacy controls.
+
+Do not expose private API keys in frontend code.
+
+Never trust frontend role information.
+
+Never allow a user to edit another user's wallet or account permissions.
+
+# PART 11 — REPLACE THE TEMPORARY DATA SYSTEM
+
+The existing data.js is demonstration-only.
+
+Replace its in-memory DB functionality with real backend queries.
+
+Do not leave two competing databases.
+
+Create a proper service architecture, for example:
+
+- authService
+- userService
+- postService
+- feedService
+- messagingService
+- mediaService
+- notificationService
+- communityService
+- opportunityService
+- paymentService
+- adminService
+
+Use a shared authenticated backend client.
+
+All pages must retrieve and update actual data.
+
+Preserve sample data only as explicitly identified seed/demo data.
+
+# PART 12 — REAL FUNCTIONALITY TESTING
+
+Do not stop after designing the pages.
+
+Test the complete application.
+
+### Authentication tests
+- Register an account.
+- Log in.
+- Log out.
+- Recover a password.
+- Verify protected pages.
+
+### Social tests
+- Create a post.
+- Like a post.
+- Comment.
+- Follow a user.
+- Upload a story.
+- Save content.
+
+### Messaging tests
+- Send text between two accounts.
+- Verify instant delivery.
+- Test typing indicators.
+- Test read receipts.
+- Record and send a voice message.
+- Play received voice messages.
+- Send a sticker.
+- Send an emoji.
+- Send a URL and display a link preview.
+- Share an internal NENOWA profile link.
+- Reply to a specific message.
+- Send a view-once voice message.
+- Send a view-once text message.
+- Confirm consumed content cannot be reopened through the application.
+- Test reconnecting after network interruption.
+- Test group messaging.
+
+### Admin tests
+- Log in as Super Administrator.
+- Create and manage users.
+- Verify accounts.
+- Suspend and restore accounts.
+- Moderate reported content.
+- Manage sticker packs.
+- Configure platform settings.
+- Review audit logs.
+- Verify unauthorized accounts cannot access administration routes.
+
+### Database tests
+- Confirm all records persist.
+- Confirm relationships work.
+- Confirm RLS policies.
+- Confirm pagination.
+- Confirm real-time subscriptions.
+- Confirm expired content cleanup.
+
+# PART 13 — DEVELOPMENT EXECUTION RULES
+
+Follow these rules throughout development:
+
+1. First inspect the complete existing project.
+2. Preserve the current NENOWA interface.
+3. Identify missing files and broken functionality.
+4. Establish the database schema.
+5. Implement authentication.
+6. Implement the backend services.
+7. Connect all existing pages.
+8. Build the messaging system.
+9. Build the complete admin control center.
+10. Implement the remaining platform modules.
+11. Test each module.
+12. Fix errors before moving forward.
+13. Document external integrations.
+14. Never claim unfinished functionality is complete.
+
+Do not delete existing working components without a clear reason.
+
+Do not replace the existing frontend with a generic template.
+
+Do not create fake data as a substitute for backend functionality.
+
+Do not create buttons that do nothing.
+
+If external credentials are missing, implement the integration correctly and clearly identify what configuration remains.
+
+If the environment cannot complete the entire project in one operation, continue in controlled implementation phases while preserving the same database and architecture.
+
+# FINAL REQUIREMENT
+
+Transform NENOWA from its current frontend prototype into a fully connected, functional social networking and creator ecosystem.
+
+The messaging system must provide a premium WhatsApp-inspired experience with:
+
+- Real-time text.
+- Voice messages.
+- View-once text.
+- View-once voice.
+- Emoji.
+- Stickers.
+- Group conversations.
+- Online presence.
+- Read receipts.
+- Message references.
+- Link previews.
+- Internal NENOWA sharing.
+- Secure media attachments.
+
+The administration dashboard must have comprehensive, permission-controlled management of the entire platform.
+
+The final product must have:
+
+ONE ACCOUNT SYSTEM.
+ONE CONNECTED DATABASE.
+ONE UNIFIED BACKEND.
+ONE ADMIN CONTROL CENTER.
+ONE CREATOR STUDIO.
+ONE COMPLETE SOCIAL ECOSYSTEM.
+
+**NENOWA — MORE THAN SOCIAL.**
+
+Start inspecting the existing project and implement the actual application now. Do not respond with another plan instead of doing the development work.
+:::Important implementation notes
+I recommend these additional requirements when configuring your development environment:
+
+Recommended backend services
+
+Supabase
+
+Authentication, PostgreSQL, storage and realtime messaging.
+
+Official website
+Cloudflare
+
+CDN, media delivery and additional security.
+
+Official website
+LiveKit
+
+Real-time voice/video calling and live communication.
+
+Official website
+My most important recommendation
+Build the messaging engine as a first-class NENOWA service, not as an isolated chat plugin. That way, users can share a video, job, music track, creator profile or marketplace product directly inside a conversation, and the recipient can open the original content within NENOWA.
+
+This is what will make your platform feel like one connected ecosystem.

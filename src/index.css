@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --nenowa-bg: #07060f;
+  --nenowa-card: #121022;
+  --nenowa-card-hover: #17142b;
+  --nenowa-line: #2a2548;
+  --nenowa-text: #f3f1ff;
+  --nenowa-dim: #a29dc0;
+  --nenowa-accent: #b45cff;
+  --nenowa-hot: linear-gradient(100deg, #d61fd0, #7b22f5 55%, #3522ee);
+  color-scheme: dark;
+}
+
+body.admin-mode {
+  --nenowa-bg: #0a1020;
+  --nenowa-card: #111a2e;
+  --nenowa-card-hover: #16223b;
+  --nenowa-line: #253454;
+  --nenowa-text: #eef3ff;
+  --nenowa-dim: #95a7c8;
+  --nenowa-accent: #528bff;
+  --nenowa-hot: #2f5fe0;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--nenowa-bg);
+    color: var(--nenowa-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #e879f9;
+    outline-offset: 2px;
+  }
+}
+
+.nenowa-gradient {
+  background: var(--nenowa-hot);
+}
+
+.nenowa-btn {
+  background: var(--nenowa-hot);
+  color: #ffffff;
+  font-weight: 600;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease;
+}
+
+.nenowa-btn:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.nenowa-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.nenowa-surface {
+  background-color: var(--nenowa-card);
+  border: 1px solid var(--nenowa-line);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2548;
+  border-radius: 999px;
+}
+body.admin-mode ::-webkit-scrollbar-thumb {
+  background: #253454;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #41386e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

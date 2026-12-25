@@ -1,0 +1,6 @@
+{
+  "name": "NENOWA — More Than Social",
+  "description": "Create, connect, discover, learn, and earn. A unified social network, WhatsApp-inspired messaging suite, creator studio, marketplace, and admin control center.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
