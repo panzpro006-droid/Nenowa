@@ -1,0 +1,3 @@
+-keep class androidx.annotation.Keep
+-keep @androidx.annotation.Keep class * { *; }
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod

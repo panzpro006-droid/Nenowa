@@ -149,7 +149,7 @@
       "type": "object",
       "properties": {
         "reporterId": { "type": "string", "maxLength": 128 },
-        "targetType": { "type": "string", "enum": ["post", "user", "message", "comment"] },
+        "targetType": { "type": "string", "enum": ["post", "user", "message", "comment", "live_stream", "story"] },
         "targetId": { "type": "string", "maxLength": 128 },
         "reason": { "type": "string", "maxLength": 400 },
         "status": { "type": "string", "enum": ["pending", "resolved", "dismissed"] },
@@ -177,7 +177,7 @@
       "description": "Unified listing for communities, opportunities, courses, events, or marketplace products.",
       "type": "object",
       "properties": {
-        "category": { "type": "string", "enum": ["communities", "opportunities", "learning", "events", "marketplace"] },
+        "category": { "type": "string", "enum": ["communities", "opportunities", "agriculture", "learning", "events", "marketplace"] },
         "title": { "type": "string", "minLength": 2, "maxLength": 120 },
         "subtitle": { "type": "string", "maxLength": 240 },
         "description": { "type": "string", "maxLength": 1500 },
@@ -207,6 +207,95 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["recipientId", "actorId", "type", "title", "read"]
+    },
+    "LiveStream": {
+      "title": "LiveStream",
+      "description": "Creator live broadcast session with optional HLS/MP4 streamUrl, controls, and live counts.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string", "maxLength": 128 },
+        "hostName": { "type": "string", "maxLength": 60 },
+        "hostUsername": { "type": "string", "maxLength": 40 },
+        "hostPhoto": { "type": "string", "maxLength": 500 },
+        "hostVerified": { "type": "boolean" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 400 },
+        "category": { "type": "string", "enum": ["music", "gaming", "talk", "art", "tech", "fitness", "events", "other"] },
+        "status": { "type": "string", "enum": ["live", "ended"] },
+        "streamUrl": { "type": "string", "maxLength": 600 },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "cameraMuted": { "type": "boolean" },
+        "micMuted": { "type": "boolean" },
+        "viewerCount": { "type": "integer" },
+        "likesCount": { "type": "integer" },
+        "pinnedMessage": { "type": "string", "maxLength": 240 },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "endedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostId", "hostName", "title", "category", "status", "cameraMuted", "micMuted", "viewerCount", "likesCount", "startedAt"]
+    },
+    "LiveChatMessage": {
+      "title": "LiveChatMessage",
+      "description": "Real-time message, question, or reaction sent inside a live broadcast.",
+      "type": "object",
+      "properties": {
+        "streamId": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 60 },
+        "senderPhoto": { "type": "string", "maxLength": 500 },
+        "senderVerified": { "type": "boolean" },
+        "type": { "type": "string", "enum": ["chat", "question", "system", "reaction"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["streamId", "senderId", "senderName", "type", "text", "createdAt"]
+    },
+    "LiveViewer": {
+      "title": "LiveViewer",
+      "description": "Active viewer heartbeat entry inside a live broadcast.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 60 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "lastPingAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "lastPingAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "24-hour disappearing status update supporting text, photo, and video visible only to followers or owner (no public stories).",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorPhoto": { "type": "string", "maxLength": 500 },
+        "type": { "type": "string", "enum": ["text", "photo", "video"] },
+        "text": { "type": "string", "maxLength": 280 },
+        "mediaUrl": { "type": "string", "maxLength": 600 },
+        "soundUrl": { "type": "string", "maxLength": 600 },
+        "soundTitle": { "type": "string", "maxLength": 120 },
+        "bgGradient": { "type": "string", "maxLength": 120 },
+        "privacy": { "type": "string", "enum": ["followers", "private"] },
+        "viewsCount": { "type": "integer" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "type", "text", "privacy", "expiresAt", "createdAt"]
+    },
+    "StoryViewer": {
+      "title": "StoryViewer",
+      "description": "Unique viewer entry recorded when a user views another creator's status story.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "viewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "viewedAt"]
     }
   },
   "firestore": {
@@ -218,7 +307,8 @@
     "/posts/{postId}": { "schema": { "$ref": "#/entities/Post" }, "description": "Social feed posts." },
     "/posts/{postId}/reactions/{userId}": { "schema": "Reaction", "description": "Per-user post reactions." },
     "/posts/{postId}/comments/{commentId}": { "schema": { "$ref": "#/entities/Comment" }, "description": "Post comments and replies." },
-    "/stories/{storyId}": { "schema": "Story", "description": "24-hour disappearing stories." },
+    "/stories/{storyId}": { "schema": { "$ref": "#/entities/Story" }, "description": "24-hour disappearing stories." },
+    "/stories/{storyId}/viewers/{viewerId}": { "schema": { "$ref": "#/entities/StoryViewer" }, "description": "Owner-readable story viewer receipts." },
     "/savedItems/{saveId}": { "schema": "SavedItem", "description": "User saved bookmarks." },
     "/conversations/{conversationId}": { "schema": { "$ref": "#/entities/Conversation" }, "description": "Direct and group chats." },
     "/conversations/{conversationId}/members/{userId}": { "schema": "ConversationMember", "description": "Conversation membership and read state." },
@@ -230,6 +320,9 @@
     "/reports/{reportId}": { "schema": { "$ref": "#/entities/Report" }, "description": "Content and messaging abuse reports." },
     "/stickerPacks/{packId}": { "schema": "StickerPack", "description": "Official NENOWA sticker packs." },
     "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable admin audit log." },
+    "/liveStreams/{streamId}": { "schema": { "$ref": "#/entities/LiveStream" }, "description": "Live broadcast rooms." },
+    "/liveStreams/{streamId}/messages/{messageId}": { "schema": { "$ref": "#/entities/LiveChatMessage" }, "description": "Real-time broadcast chat and Q&A." },
+    "/liveStreams/{streamId}/viewers/{viewerId}": { "schema": { "$ref": "#/entities/LiveViewer" }, "description": "Active broadcast viewer presence." },
     "/platformSettings/{settingId}": { "schema": "PlatformSetting", "description": "Global platform configuration." }
   }
 }
